@@ -8,7 +8,12 @@
 
 ---
 
-# Automatic Flat Steel Classification System
+<img width="100%" src="docs/img/ca_en_hero.svg" alt="Steel Classification"/>
+
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&pause=1200&color=58A6FF&center=true&vCenter=true&width=820&lines=Steel+grade+from+mechanical+and+chemical+properties%3B4+standards%2C+22+grades+transcribed+in+YAML%3BOut-of-the-ordinary+warnings+by+machine+learning%3BIn+use+at+the+company+since+version+1.0.0" alt=""/>
+</p>
+
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
@@ -57,6 +62,8 @@
 
 ---
 
+<img width="100%" src="docs/img/ca_en_sec_1.svg" alt=""/>
+
 ## 📌 Overview
 
 Classifying a steel coil means comparing dozens of values (yield strength, tensile strength, elongation, carbon,
@@ -86,6 +93,7 @@ classification in the format used day to day, for example:
 | Use from more than one computer, without a server or IT. | Program and SQLite database in a **shared network folder**, with a launcher that copies the program to each PC. | Opens in **1–2 s** over the network; updating = replacing a folder. |
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 mindmap
   root((Material Classification))
     Classify
@@ -133,6 +141,8 @@ mindmap
 
 ---
 
+<img width="100%" src="docs/img/ca_en_sec_2.svg" alt=""/>
+
 ## ⏱️ Impact: Before × After
 
 | Task | ⏳ Before | ⚡ After | 📉 Gain |
@@ -141,11 +151,22 @@ mindmap
 
 For every 100 classifications, the time drops from over 8 h to about 50 min.
 
+> [!NOTE]
 > Times are **estimated averages** per task.
 
 ---
 
+<img width="100%" src="docs/img/ca_en_sec_3.svg" alt=""/>
+
 ## 📊 In numbers
+
+<table>
+<tr><td width="25%"><img src="docs/img/ca_en_card_1.svg" alt="291 automated tests"/></td><td width="25%"><img src="docs/img/ca_en_card_2.svg" alt="~4,000 lines"/></td><td width="25%"><img src="docs/img/ca_en_card_3.svg" alt="10 pull requests"/></td><td width="25%"><img src="docs/img/ca_en_card_4.svg" alt="1 version delivered"/></td></tr>
+<tr><td width="25%"><img src="docs/img/ca_en_card_5.svg" alt="12 architecture decisions"/></td><td width="25%"><img src="docs/img/ca_en_card_6.svg" alt="4 classification standards"/></td><td width="25%"><img src="docs/img/ca_en_card_7.svg" alt="~0.1ms to classify"/></td><td width="25%"><img src="docs/img/ca_en_card_8.svg" alt="1 –2 s"/></td></tr>
+</table>
+
+<details>
+<summary><b>📋 See all numbers with explanations</b></summary>
 
 | | Number | What it means |
 |---|---|---|
@@ -159,39 +180,61 @@ For every 100 classifications, the time drops from over 8 h to about 50 min.
 | 🚀 | **1–2 s** to open over the network | Launcher with a local copy (1st opening 1.6 s, following ones 1.0 s). |
 | 🤖 | **0 false alarms** in 340 classifications | Demonstration with a fictitious history: the "unusual value" warning did not fire on normal classifications. |
 
+</details>
+
+<img width="100%" src="docs/img/ca_en_sec_4.svg" alt=""/>
+
 ## 📸 Screens
 
 > Images generated with a **100% fictitious history** (coil numbers, people, computers, dates and values made
 > up), with no real information. The interface is in Portuguese.
 
-<p align="center">
-  <img src="docs/telas/01_classificar.png" alt="Classify screen: GI galvanized classified as ZEE G2 - Z275" width="100%"/>
   <br/><em>Classify: result with the coating (green outline), standard used, equivalent standards and tolerance
+<p align="center">
+  <img width="100%" src="docs/img/ca_en_tela_1.svg" alt="01 classificar"/><br/>
+  <img width="100%" src="docs/telas/01_classificar.png" alt="01 classificar"/><br/>
+</p>
+
+<p align="center">
+  <img width="100%" src="docs/img/ca_en_tela_2.svg" alt="02 pesquisa reversa"/><br/>
+  <img width="100%" src="docs/telas/02_pesquisa_reversa.png" alt="02 pesquisa reversa"/><br/>
+</p>
+
+<p align="center">
+  <img width="100%" src="docs/img/ca_en_tela_3.svg" alt="03 historico"/><br/>
+  <img width="100%" src="docs/telas/03_historico.png" alt="03 historico"/><br/>
+</p>
+
+<p align="center">
+  <img width="100%" src="docs/img/ca_en_tela_4.svg" alt="04 divergencias"/><br/>
+  <img width="100%" src="docs/telas/04_divergencias.png" alt="04 divergencias"/><br/>
+</p>
+
+<p align="center">
+  <img width="100%" src="docs/img/ca_en_tela_5.svg" alt="05 ml fora do comum"/><br/>
+  <img width="100%" src="docs/telas/05_ml_fora_do_comum.png" alt="05 ml fora do comum"/><br/>
+</p>
+
   inside (green). The yellow warning comes from machine learning: a similar case already had a recorded
   discrepancy.</em>
-</p>
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/telas/02_pesquisa_reversa.png" alt="Reverse lookup of the DC04 standard"/>
       <br/><em>Reverse lookup: after typing an equivalent standard (DC04), the matching NBR grade appears and,
       next to each field, the required range.</em>
     </td>
     <td width="50%" align="center">
-      <img src="docs/telas/03_historico.png" alt="History tab: list of saved classifications and record details"/>
       <br/><em>History: list (date/time, coil, result) and, beside it, the complete record exactly as it was
       obtained at the time, with warnings, tolerance and the values typed.</em>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/telas/04_divergencias.png" alt="Discrepancies tab: correct classification, reason and the original record"/>
       <br/><em>Discrepancies: each one shows the correct classification, the reason and the original record,
       until it is marked as resolved.</em>
     </td>
     <td width="50%" align="center">
-      <img src="docs/telas/05_ml_fora_do_comum.png" alt="LR 29 typed instead of 290: the standard accepts it, ML warns it is unusual"/>
       <br/><em>Machine learning: LR 29 was typed instead of 290. The standard only limits the maximum LR and
       accepts it, but the ML compares it with saved classifications of the same grade and warns.</em>
     </td>
@@ -200,6 +243,8 @@ For every 100 classifications, the time drops from over 8 h to about 50 min.
 
 <sub>Red only on the main button and on errors, yellow on warnings and green on what is correct (tolerance inside
 and the result outline).</sub>
+
+<img width="100%" src="docs/img/ca_en_sec_5.svg" alt=""/>
 
 ## ✨ Features
 
@@ -239,9 +284,12 @@ and the result outline).</sub>
 
 </details>
 
+<img width="100%" src="docs/img/ca_en_sec_6.svg" alt=""/>
+
 ## 🧠 How the classification works
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 flowchart TD
     A[Values typed in<br/>mechanical + chemical] --> B{Finish}
     B -->|FF| C[NBR 5915-2]
@@ -253,6 +301,25 @@ flowchart TD
     H --> I[Picks the highest grade<br/>= lowest row in the table]
     I --> J[Result + coating<br/>e.g., ZEE G2 - Z275]
     C & D & E -->|no grade met| K[1006/08]
+    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    class A cor0
+    class B cor1
+    class C cor2
+    class D cor3
+    class E cor4
+    class F cor5
+    class G cor6
+    class H cor7
+    class I cor0
+    class J cor1
+    class K cor2
 ```
 
 <details>
@@ -287,12 +354,15 @@ same limits as the classifier.
 
 </details>
 
+<img width="100%" src="docs/img/ca_en_sec_7.svg" alt=""/>
+
 ## 🔁 Continuous improvement
 
 A wrong classification never goes unnoticed: it becomes organized data to fix the program and to let machine
 learning warn about similar cases.
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 flowchart LR
     A[Classify<br/>and save] --> B[(History)]
     B --> C{Was it<br/>correct?}
@@ -300,12 +370,28 @@ flowchart LR
     D --> E[Fix standard/rule<br/>+ test case]
     E --> F[New version<br/>marked as resolved]
     D -.->|learns immediately| G[🤖 ML warns about<br/>similar cases]
+    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    class A cor0
+    class B cor1
+    class C cor2
+    class D cor3
+    class E cor4
+    class F cor5
+    class G cor6
 ```
 
 <details>
 <summary><b>🤖 How machine learning decides to warn</b></summary>
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 flowchart TD
     A[CLASSIFY] --> B[Result from the standard<br/>never changes]
     A --> H[(History<br/>+ discrepancies)]
@@ -313,6 +399,21 @@ flowchart TD
     H --> D{Value far outside<br/>the usual for the grade?}
     C -->|same finish and grade,<br/>values within margins| E[⚠ History: in a similar<br/>case, the correct one was…]
     D -->|far from the median,<br/>from 20 records on| F["⚠ History: LR 29 unusual,<br/>normal 270 to 311"]
+    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    class A cor0
+    class B cor1
+    class H cor2
+    class C cor3
+    class D cor4
+    class E cor5
+    class F cor6
 ```
 
 | Warning | How it works |
@@ -325,17 +426,33 @@ false alarms** on normal classifications.
 
 </details>
 
+<img width="100%" src="docs/img/ca_en_sec_8.svg" alt=""/>
+
 ## 🏛️ Architecture
 
 Independent layers: the interface **contains no rules** and the engine **knows nothing about the interface**,
 which is why the engine is tested automatically without opening any window.
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 flowchart LR
     UI[🖥️ Interface<br/>PySide6] --> M[⚙️ Classification<br/>engine]
     M --> N[(📄 Standards<br/>YAML)]
     UI --> R[🗄️ History<br/>repository]
     R --> H[(SQLite<br/>+ daily backup)]
+    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    class UI cor0
+    class M cor1
+    class N cor2
+    class R cor3
+    class H cor4
 ```
 
 <details>
@@ -345,6 +462,7 @@ The network folder shows a single file: the **launcher**. It copies the program 
 opens the local copy; standards and history stay on the network, the same for everyone.
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 flowchart LR
     subgraph REDE[📁 Shared network folder]
         L[Launcher<br/>.exe]
@@ -358,6 +476,18 @@ flowchart LR
     P -->|copies| C
     L -->|opens in 1–2 s| C
     C <-->|reads standards,<br/>writes history| D
+    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    class L cor0
+    class P cor1
+    class D cor2
+    class C cor3
 ```
 
 - **Updating** = replacing the program folder; each PC copies the new version on its own.
@@ -398,6 +528,8 @@ flowchart LR
 
 </details>
 
+<img width="100%" src="docs/img/ca_en_sec_9.svg" alt=""/>
+
 ## 💾 Data model
 
 Two kinds of data: the **standards**, in YAML files (data, not code), and the **history**, in a SQLite database
@@ -411,6 +543,7 @@ Each standard is a YAML file validated on load; full example in
 (`Norma` = standard, `Grau` = grade, `Limite` = limit, `Ajuste` = adjustment, `Soma` = sum).
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 classDiagram
     direction LR
     Norma "1" *-- "1..*" Grau : grades (last = highest)
@@ -468,6 +601,7 @@ nbr-exemplo.yaml, linha 8 (graus → 1 → limites → LE): mínimo (280) maior 
 <summary><b>🗄️ History database (SQLite)</b></summary>
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 erDiagram
     CLASSIFICACAO ||--o{ DIVERGENCIA : "may have"
     CLASSIFICACAO {
@@ -507,6 +641,8 @@ erDiagram
 
 </details>
 
+<img width="100%" src="docs/img/ca_en_sec_10.svg" alt=""/>
+
 ## 🛠️ How it was built
 
 | Practice | How it was applied |
@@ -539,6 +675,8 @@ erDiagram
 - [x] **Phase 8**: Machine learning: warnings for unusual values and for cases similar to recorded discrepancies
   (learns immediately, never changes the result)
 - [x] **Version `1.0.0`**: first version in use at the company (November 2026)
+
+<img width="100%" src="docs/img/ca_en_sec_11.svg" alt=""/>
 
 ## 📜 Phase history
 
@@ -612,6 +750,8 @@ is what each phase brought.
 
 </details>
 
+<img width="100%" src="docs/img/ca_en_sec_12.svg" alt=""/>
+
 ## 📁 Repository Structure
 
 ```text
@@ -642,6 +782,8 @@ SistemaDeClassificacao/
 └── README.md      # this page (Portuguese)
 ```
 
+<img width="100%" src="docs/img/ca_en_sec_13.svg" alt=""/>
+
 ## 🏅 Applications and Skills Demonstrated
 
 | | Skill |
@@ -655,6 +797,8 @@ SistemaDeClassificacao/
 | 🧪 | Automated tests and layered architecture, with rules independent of the screen. |
 | 🔁 | Continuous improvement: every recorded error becomes a fix and a test case. |
 | 🤝 | Use of AI (Claude Code) as a development tool, with the author in control of the rules. |
+
+<img width="100%" src="docs/img/ca_en_sec_14.svg" alt=""/>
 
 ## ⚖️ Copyright
 
@@ -670,4 +814,8 @@ only in the local `dados/` folder, listed in `.gitignore`.
 
 <p align="center">
   🌐 <a href="README.md">Ler esta página em português</a>
+</p>
+
+<p align="center">
+  <img width="100%" src="docs/img/ca_rodape.svg" alt=""/>
 </p>
