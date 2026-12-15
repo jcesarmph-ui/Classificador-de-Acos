@@ -88,39 +88,9 @@ classificação no formato usado no dia a dia, por exemplo:
 | Erro de digitação que a norma aceita (ex.: LR 29 em vez de 290) e erros que já aconteceram antes. | **Histórico** compartilhado + **divergências** + **machine learning** que compara com o que já foi salvo. | Aviso amarelo de valor fora do comum ou de caso parecido com uma divergência — **sem nunca mudar o resultado**. |
 | Uso por mais de um computador, sem servidor nem TI. | Programa e banco SQLite numa **pasta comum da rede**, com lançador que copia o programa para cada PC. | Abre em **1–2 s** pela rede; atualizar = trocar uma pasta. |
 
-```mermaid
-mindmap
-  root((Classificação de Materiais))
-    Classificar
-      Grau mais nobre
-      Notas de rodapé
-      Resultado + camada
-      Quase passou
-      Valores não informados
-    Normas
-      NBR 5915-2
-      NBR 5906
-      NBR 7008-2 e 7008-3
-      Correlatas de montadoras
-      Pesquisa reversa
-    Tolerância
-      NBR 11888
-      NBR 7013
-      Dentro ou fora
-    Histórico
-      Salvar com volume
-      Pesquisa por texto livre
-      Lixeira
-      Divergências
-    Machine learning
-      Fora do comum
-      Caso parecido
-      Só avisa
-    Rede
-      Lançador com cópia local
-      Backup diário
-      Duas pessoas ao mesmo tempo
-```
+<p align="center">
+  <img src="docs/img/mm_README_1.svg" alt="Diagrama 1"/>
+</p>
 
 ### 🎯 Objetivos
 
@@ -283,19 +253,9 @@ A cada 100 classificações, o tempo cai de mais de 8 h para cerca de 50 min.
 
 ## 🧠 Como a classificação funciona
 
-```mermaid
-flowchart TD
-    A[Valores digitados<br/>mecânicos + químicos] --> B{Acabamento}
-    B -->|FF| C[NBR 5915-2]
-    B -->|FQ / FQ DO| D[NBR 5906]
-    B -->|EG| E[NBR 5915-2<br/>EM a EEP G3]
-    B -->|GI / GA| F[NBR 7008-2<br/>ZE a ZEE G4]
-    F -->|nenhum grau atende| G[NBR 7008-3 · ZAR]
-    C & D & E & F & G --> H[Testa todos os graus<br/>e aplica as notas de rodapé]
-    H --> I[Escolhe o grau mais nobre<br/>= linha mais abaixo na tabela]
-    I --> J[Resultado + camada<br/>ex.: ZEE G2 - Z275]
-    C & D & E -->|nenhum grau atende| K[1006/08]
-```
+<p align="center">
+  <img src="docs/img/mm_README_2.svg" alt="Diagrama 2"/>
+</p>
 
 <details>
 <summary><b>⚠️ Avisos que acompanham o resultado</b></summary>
@@ -334,28 +294,16 @@ usando os mesmos limites do classificador.
 Uma classificação errada nunca passa em silêncio: ela vira dado organizado para corrigir o programa
 — e, no futuro, para o machine learning avisar em casos parecidos.
 
-```mermaid
-flowchart LR
-    A[Classificar<br/>e salvar] --> B[(Histórico)]
-    B --> C{Estava<br/>certo?}
-    C -->|não| D[Registrar divergência<br/>correta + motivo]
-    D --> E[Corrigir norma/regra<br/>+ caso de teste]
-    E --> F[Nova versão<br/>marcada como resolvida]
-    D -.->|aprende imediatamente| G[🤖 ML avisa em<br/>casos parecidos]
-```
+<p align="center">
+  <img src="docs/img/mm_README_3.svg" alt="Diagrama 3"/>
+</p>
 
 <details>
 <summary><b>🤖 Como o machine learning decide avisar</b></summary>
 
-```mermaid
-flowchart TD
-    A[CLASSIFICAR] --> B[Resultado pela norma<br/>nunca muda]
-    A --> H[(Histórico<br/>+ divergências)]
-    H --> C{Caso parecido com<br/>uma divergência?}
-    H --> D{Valor muito fora<br/>do comum no grau?}
-    C -->|mesmo acabamento e grau,<br/>valores dentro das margens| E[⚠ Histórico: em um caso<br/>parecido, a correta foi…]
-    D -->|longe da mediana,<br/>a partir de 20 registros| F["⚠ Histórico: LR 29 fora<br/>do comum, normal 270 a 311"]
-```
+<p align="center">
+  <img src="docs/img/mm_README_4.svg" alt="Diagrama 4"/>
+</p>
 
 | Aviso | Como funciona |
 |---|---|
@@ -374,13 +322,9 @@ deu **nenhum alarme falso** nas classificações normais.
 Camadas independentes: a interface **não contém regras** e o motor **não conhece a interface** — por isso
 o motor é testado automaticamente, sem abrir nenhuma janela.
 
-```mermaid
-flowchart LR
-    UI[🖥️ Interface<br/>PySide6] --> M[⚙️ Motor de<br/>classificação]
-    M --> N[(📄 Normas<br/>YAML)]
-    UI --> R[🗄️ Repositório<br/>do histórico]
-    R --> H[(SQLite<br/>+ backup diário)]
-```
+<p align="center">
+  <img src="docs/img/mm_README_5.svg" alt="Diagrama 5"/>
+</p>
 
 <details>
 <summary><b>🚀 Distribuição na rede (sem servidor)</b></summary>
@@ -388,21 +332,9 @@ flowchart LR
 Na pasta da rede aparece um único arquivo: o **lançador**. Ele copia o programa para o PC uma vez
 por versão e abre a cópia local; normas e histórico continuam na rede, iguais para todos.
 
-```mermaid
-flowchart LR
-    subgraph REDE[📁 Pasta comum da rede]
-        L[Lançador<br/>.exe]
-        P[programa<br/>oculta]
-        D[(dados<br/>normas + histórico)]
-    end
-    subgraph PC[💻 Cada computador]
-        C[Cópia local<br/>do programa]
-    end
-    L -->|1ª vez de cada versão| P
-    P -->|copia| C
-    L -->|abre em 1–2 s| C
-    C <-->|lê normas,<br/>grava histórico| D
-```
+<p align="center">
+  <img src="docs/img/mm_README_6.svg" alt="Diagrama 6"/>
+</p>
 
 - **Atualizar** = trocar a pasta do programa; cada PC copia a versão nova sozinho.
 - **Norma corrigida** = trocar o arquivo YAML, sem gerar o programa de novo.
@@ -456,48 +388,9 @@ banco SQLite na pasta da rede.
 Cada norma é um arquivo YAML validado ao carregar — exemplo completo em
 [`tests/dados/norma-ficticia.yaml`](tests/dados/norma-ficticia.yaml).
 
-```mermaid
-classDiagram
-    direction LR
-    Norma "1" *-- "1..*" Grau : graus (último = mais nobre)
-    Norma "1" *-- "0..*" Ajuste : notas de rodapé
-    Norma "1" *-- "0..1" TabelaEmbutimento
-    Grau "1" *-- "0..*" Limite : por propriedade
-    Grau "1" *-- "0..*" Soma : ex. Ti + Nb
-    Ajuste "1" *-- "1" FaixaEspessura : quando
-    Ajuste "1" *-- "1..*" Variacao : efeito
-    class Norma {
-        codigo
-        titulo
-    }
-    class Grau {
-        sigla
-        nome_na_norma
-        avisos
-    }
-    class Limite {
-        min
-        max
-    }
-    class Soma {
-        elementos
-        max
-    }
-    class FaixaEspessura {
-        min
-        max
-        min_inclusivo
-        max_inclusivo
-    }
-    class Variacao {
-        soma ao min
-        soma ao max
-    }
-    class TabelaEmbutimento {
-        linhas por espessura
-        minimo por grau
-    }
-```
+<p align="center">
+  <img src="docs/img/mm_README_7.svg" alt="Diagrama 7"/>
+</p>
 
 Erros de transcrição (campo com nome errado, chave repetida, `min > max`, grau inexistente…) são
 apontados com **arquivo, linha e campo**:
@@ -511,39 +404,9 @@ nbr-exemplo.yaml, linha 8 (graus → 1 → limites → LE): mínimo (280) maior 
 <details>
 <summary><b>🗄️ Banco do histórico (SQLite)</b></summary>
 
-```mermaid
-erDiagram
-    CLASSIFICACAO ||--o{ DIVERGENCIA : "pode ter"
-    CLASSIFICACAO {
-        int id PK
-        text criado_em
-        text usuario "usuário do Windows"
-        text computador
-        text versao_programa
-        text volume "obrigatório"
-        text acabamento
-        json valores "campo da tela → texto digitado"
-        text resultado "ex.: ZEE G2 - Z275"
-        text norma
-        json correlatas
-        json avisos
-        text tolerancia
-        int tolerancia_dentro "1 dentro, 0 fora"
-        text excluido_em "preenchido = na Lixeira"
-        text excluido_por
-    }
-    DIVERGENCIA {
-        int id PK
-        int classificacao_id FK
-        text correta
-        text motivo
-        text criado_em
-        text usuario
-        text computador
-        text resolvida_em "preenchido = já corrigida"
-        text resolvida_por
-    }
-```
+<p align="center">
+  <img src="docs/img/mm_README_8.svg" alt="Diagrama 8"/>
+</p>
 
 - O registro guarda o resultado **como foi obtido no momento** (com avisos e tolerância) e é só leitura.
 - **Exclusão lógica:** excluir só preenche `excluido_em`; a Lixeira restaura ou exclui de vez.

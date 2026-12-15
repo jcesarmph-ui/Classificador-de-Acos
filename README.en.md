@@ -92,39 +92,9 @@ classification in the format used day to day, for example:
 | Typing errors the standard accepts (e.g., LR 29 instead of 290) and errors that have happened before. | Shared **history** + **discrepancies** + **machine learning** that compares with what has already been saved. | Yellow warning for an unusual value or for a case similar to a past discrepancy, **without ever changing the result**. |
 | Use from more than one computer, without a server or IT. | Program and SQLite database in a **shared network folder**, with a launcher that copies the program to each PC. | Opens in **1–2 s** over the network; updating = replacing a folder. |
 
-```mermaid
-mindmap
-  root((Material Classification))
-    Classify
-      Highest grade
-      Footnotes
-      Result + coating
-      Almost passed
-      Missing values
-    Standards
-      NBR 5915-2
-      NBR 5906
-      NBR 7008-2 and 7008-3
-      Automaker equivalents
-      Reverse lookup
-    Tolerance
-      NBR 11888
-      NBR 7013
-      Inside or outside
-    History
-      Save with coil number
-      Free-text search
-      Recycle bin
-      Discrepancies
-    Machine learning
-      Unusual value
-      Similar case
-      Only warns
-    Network
-      Launcher with local copy
-      Daily backup
-      Two people at the same time
-```
+<p align="center">
+  <img src="docs/img/mm_README_en_1.svg" alt="Diagram 1"/>
+</p>
 
 ### 🎯 Goals
 
@@ -287,19 +257,9 @@ and the result outline).</sub>
 
 ## 🧠 How the classification works
 
-```mermaid
-flowchart TD
-    A[Values typed in<br/>mechanical + chemical] --> B{Finish}
-    B -->|FF| C[NBR 5915-2]
-    B -->|FQ / FQ DO| D[NBR 5906]
-    B -->|EG| E[NBR 5915-2<br/>EM to EEP G3]
-    B -->|GI / GA| F[NBR 7008-2<br/>ZE to ZEE G4]
-    F -->|no grade met| G[NBR 7008-3 · ZAR]
-    C & D & E & F & G --> H[Tests every grade<br/>and applies the footnotes]
-    H --> I[Picks the highest grade<br/>= lowest row in the table]
-    I --> J[Result + coating<br/>e.g., ZEE G2 - Z275]
-    C & D & E -->|no grade met| K[1006/08]
-```
+<p align="center">
+  <img src="docs/img/mm_README_en_2.svg" alt="Diagram 2"/>
+</p>
 
 <details>
 <summary><b>⚠️ Warnings shown with the result</b></summary>
@@ -340,28 +300,16 @@ same limits as the classifier.
 A wrong classification never goes unnoticed: it becomes organized data to fix the program and to let machine
 learning warn about similar cases.
 
-```mermaid
-flowchart LR
-    A[Classify<br/>and save] --> B[(History)]
-    B --> C{Was it<br/>correct?}
-    C -->|no| D[Record discrepancy<br/>correct + reason]
-    D --> E[Fix standard/rule<br/>+ test case]
-    E --> F[New version<br/>marked as resolved]
-    D -.->|learns immediately| G[🤖 ML warns about<br/>similar cases]
-```
+<p align="center">
+  <img src="docs/img/mm_README_en_3.svg" alt="Diagram 3"/>
+</p>
 
 <details>
 <summary><b>🤖 How machine learning decides to warn</b></summary>
 
-```mermaid
-flowchart TD
-    A[CLASSIFY] --> B[Result from the standard<br/>never changes]
-    A --> H[(History<br/>+ discrepancies)]
-    H --> C{Case similar to<br/>a discrepancy?}
-    H --> D{Value far outside<br/>the usual for the grade?}
-    C -->|same finish and grade,<br/>values within margins| E[⚠ History: in a similar<br/>case, the correct one was…]
-    D -->|far from the median,<br/>from 20 records on| F["⚠ History: LR 29 unusual,<br/>normal 270 to 311"]
-```
+<p align="center">
+  <img src="docs/img/mm_README_en_4.svg" alt="Diagram 4"/>
+</p>
 
 | Warning | How it works |
 |---|---|
@@ -380,13 +328,9 @@ false alarms** on normal classifications.
 Independent layers: the interface **contains no rules** and the engine **knows nothing about the interface**,
 which is why the engine is tested automatically without opening any window.
 
-```mermaid
-flowchart LR
-    UI[🖥️ Interface<br/>PySide6] --> M[⚙️ Classification<br/>engine]
-    M --> N[(📄 Standards<br/>YAML)]
-    UI --> R[🗄️ History<br/>repository]
-    R --> H[(SQLite<br/>+ daily backup)]
-```
+<p align="center">
+  <img src="docs/img/mm_README_en_5.svg" alt="Diagram 5"/>
+</p>
 
 <details>
 <summary><b>🚀 Network distribution (no server)</b></summary>
@@ -394,21 +338,9 @@ flowchart LR
 The network folder shows a single file: the **launcher**. It copies the program to the PC once per version and
 opens the local copy; standards and history stay on the network, the same for everyone.
 
-```mermaid
-flowchart LR
-    subgraph REDE[📁 Shared network folder]
-        L[Launcher<br/>.exe]
-        P[program<br/>hidden]
-        D[(data<br/>standards + history)]
-    end
-    subgraph PC[💻 Each computer]
-        C[Local copy<br/>of the program]
-    end
-    L -->|1st time for each version| P
-    P -->|copies| C
-    L -->|opens in 1–2 s| C
-    C <-->|reads standards,<br/>writes history| D
-```
+<p align="center">
+  <img src="docs/img/mm_README_en_6.svg" alt="Diagram 6"/>
+</p>
 
 - **Updating** = replacing the program folder; each PC copies the new version on its own.
 - **Corrected standard** = replacing the YAML file, without rebuilding the program.
@@ -462,48 +394,9 @@ Each standard is a YAML file validated on load; full example in
 [`tests/dados/norma-ficticia.yaml`](tests/dados/norma-ficticia.yaml). Class and field names are in Portuguese
 (`Norma` = standard, `Grau` = grade, `Limite` = limit, `Ajuste` = adjustment, `Soma` = sum).
 
-```mermaid
-classDiagram
-    direction LR
-    Norma "1" *-- "1..*" Grau : grades (last = highest)
-    Norma "1" *-- "0..*" Ajuste : footnotes
-    Norma "1" *-- "0..1" TabelaEmbutimento
-    Grau "1" *-- "0..*" Limite : per property
-    Grau "1" *-- "0..*" Soma : e.g. Ti + Nb
-    Ajuste "1" *-- "1" FaixaEspessura : when
-    Ajuste "1" *-- "1..*" Variacao : effect
-    class Norma {
-        codigo
-        titulo
-    }
-    class Grau {
-        sigla
-        nome_na_norma
-        avisos
-    }
-    class Limite {
-        min
-        max
-    }
-    class Soma {
-        elementos
-        max
-    }
-    class FaixaEspessura {
-        min
-        max
-        min_inclusivo
-        max_inclusivo
-    }
-    class Variacao {
-        soma ao min
-        soma ao max
-    }
-    class TabelaEmbutimento {
-        linhas por espessura
-        minimo por grau
-    }
-```
+<p align="center">
+  <img src="docs/img/mm_README_en_7.svg" alt="Diagram 7"/>
+</p>
 
 Transcription errors (misnamed field, duplicated key, `min > max`, nonexistent grade…) are reported with **file,
 line and field**, for example:
@@ -519,39 +412,9 @@ nbr-exemplo.yaml, linha 8 (graus → 1 → limites → LE): mínimo (280) maior 
 <details>
 <summary><b>🗄️ History database (SQLite)</b></summary>
 
-```mermaid
-erDiagram
-    CLASSIFICACAO ||--o{ DIVERGENCIA : "may have"
-    CLASSIFICACAO {
-        int id PK
-        text criado_em
-        text usuario "Windows user"
-        text computador
-        text versao_programa
-        text volume "required"
-        text acabamento
-        json valores "screen field → text typed"
-        text resultado "e.g. ZEE G2 - Z275"
-        text norma
-        json correlatas
-        json avisos
-        text tolerancia
-        int tolerancia_dentro "1 inside, 0 outside"
-        text excluido_em "filled = in the Recycle bin"
-        text excluido_por
-    }
-    DIVERGENCIA {
-        int id PK
-        int classificacao_id FK
-        text correta
-        text motivo
-        text criado_em
-        text usuario
-        text computador
-        text resolvida_em "filled = already fixed"
-        text resolvida_por
-    }
-```
+<p align="center">
+  <img src="docs/img/mm_README_en_8.svg" alt="Diagram 8"/>
+</p>
 
 - The record stores the result **exactly as obtained at the time** (with warnings and tolerance) and is read-only.
 - **Soft delete:** deleting only fills `excluido_em`; the Recycle bin restores or deletes permanently.
